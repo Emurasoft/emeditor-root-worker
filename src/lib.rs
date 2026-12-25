@@ -49,11 +49,10 @@ async fn handle(req: Request, env: Env) -> std::result::Result<Response, WorkerE
 
     // Redirect emeditor.com/* → www.emeditor.com/* (302)
     if url.host_str().unwrap_or("") == base_hostname {
-        let resolved_url = format!("{base_url}{path}");
-        let parsed = resolved_url.parse().map_err(|e: url::ParseError| {
-            WorkerError::Client(Error::RustError(e.to_string()))
-        })?;
-        return Response::redirect_with_status(parsed, 302).map_err(Into::into);
+        let mut target = Url::parse(&base_url).map_err(Error::from)?;
+        target.set_path(path);
+        target.set_query(url.query());
+        return Response::redirect_with_status(target, 302).map_err(Into::into);
     }
 
     // Pass everything else through to origin

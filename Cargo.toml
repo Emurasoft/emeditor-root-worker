@@ -9,7 +9,6 @@ crate-type = ["cdylib"]
 
 [dependencies]
 worker = { version = "0.9", default-features = false }
-url = { version="2.5.9", default-features = false }
 
 [lints.clippy]
 similar_names = "allow"
