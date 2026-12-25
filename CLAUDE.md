@@ -5,7 +5,7 @@ Cloudflare Worker written in Rust that runs on the `emeditor.com/*` route. All o
 ## Behavior
 
 - `/robots.txt` and `/sitemap_index.xml` are served from `assets/`.
-- Other requests to `emeditor.com` get a 302 redirect to the same path on `www.emeditor.com`.
+- Other requests to `emeditor.com` get a 302 redirect to the same path and query string on `www.emeditor.com`.
 - Anything else is passed through to the origin.
 
 ## Commands
