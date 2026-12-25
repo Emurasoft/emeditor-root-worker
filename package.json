@@ -1,6 +1,5 @@
 {
   "name": "emeditor-root-worker",
-  "packageManager": "yarn@4.18.0",
   "dependencies": {
     "wrangler": "^4.177.0"
   }
