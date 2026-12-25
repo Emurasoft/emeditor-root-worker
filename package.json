@@ -1,6 +1,5 @@
 {
   "name": "emeditor-root-worker",
-  "packageManager": "bun@1.5.0",
   "dependencies": {
     "wrangler": "^4.177.0"
   }
